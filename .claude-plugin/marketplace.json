@@ -1,0 +1,16 @@
+{
+  "$schema": "https://code.claude.com/schemas/marketplace.json",
+  "name": "dialadev",
+  "description": "The Dial a Dev plugin for Claude Code.",
+  "owner": {
+    "name": "Dial a Dev",
+    "url": "https://dialadev.com"
+  },
+  "plugins": [
+    {
+      "name": "dialadev",
+      "source": "./",
+      "description": "Book a vetted senior engineer for a 30-minute video call, then carry out their notes in your codebase."
+    }
+  ]
+}

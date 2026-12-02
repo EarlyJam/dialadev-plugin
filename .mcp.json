@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "dialadev": {
+      "type": "http",
+      "url": "https://mcp.dialadev.com/mcp"
+    }
+  }
+}
