@@ -7,5 +7,6 @@
     "url": "https://dialadev.com"
   },
   "homepage": "https://dialadev.com",
+  "license": "MIT",
   "keywords": ["code review", "security", "debugging", "supabase", "senior engineer"]
 }

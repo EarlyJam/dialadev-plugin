@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "dialadev": {
+      "serverUrl": "https://mcp.dialadev.com/mcp"
+    }
+  }
+}

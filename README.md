@@ -6,6 +6,8 @@ The plugin adds the Dial a Dev MCP server and the `book-a-senior-dev` skill, whi
 
 ## Install
 
+### Claude Code
+
 ```bash
 claude plugin marketplace add EarlyJam/dialadev-plugin
 ```
@@ -16,9 +18,35 @@ claude plugin install dialadev@dialadev
 
 Then type `/mcp` in Claude Code, pick `dialadev` and sign in to Dial a Dev.
 
+### Codex
+
+```bash
+codex plugin marketplace add EarlyJam/dialadev-plugin
+```
+
+```bash
+codex plugin add dialadev@dialadev
+```
+
+```bash
+codex mcp login dialadev
+```
+
+### Antigravity
+
+```bash
+agy plugin install https://github.com/EarlyJam/dialadev-plugin
+```
+
+Then open `/plugin`, expand dialadev under Installed and choose Sign in.
+
+## What it sends
+
+The plugin runs nothing on your computer. It connects your AI tool to `https://mcp.dialadev.com/mcp` once you sign in. Booking a call sends a plain-English description of your app, the dev and time you pick, a short description of the problem and, if you connect it, which GitHub repository the dev may read during the call. See https://dialadev.com/privacy.
+
 ## Other AI tools
 
-Claude, Cursor, VS Code and Codex connect to the same server at `https://mcp.dialadev.com/mcp`. See https://app.dialadev.com/connect for setup steps.
+Claude, Cursor and VS Code connect to the same server at `https://mcp.dialadev.com/mcp`. See https://app.dialadev.com/connect for setup steps.
 
 ## Support
 
