@@ -2,7 +2,7 @@
   "name": "dialadev",
   "displayName": "Dial a Dev",
   "description": "Book a vetted senior engineer for a 30-minute video call when your app is stuck, insecure or about to launch, then carry out their notes.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "logo": "assets/logo.svg",
   "author": {
     "name": "Dial a Dev",
