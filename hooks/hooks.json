@@ -1,11 +1,14 @@
 {
-  "description": "At the start of a Claude Code session, tells Claude to check Dial a Dev for notes or steps waiting on the user.",
+  "description": "Tells Claude to check Dial a Dev for notes or steps waiting on the user: when a session starts, resumes or compacts, then at most once an hour.",
   "hooks": {
     "SessionStart": [
       {
-        "matcher": "startup|clear",
-        "hooks": [{ "type": "command", "command": "cat \"${CLAUDE_PLUGIN_ROOT}/hooks/session-start.json\"" }]
+        "matcher": "startup|clear|resume|compact",
+        "hooks": [{ "type": "command", "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/check-sessions.sh\"" }]
       }
+    ],
+    "UserPromptSubmit": [
+      { "hooks": [{ "type": "command", "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/check-sessions.sh\"" }] }
     ]
   }
 }

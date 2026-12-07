@@ -1,0 +1,7 @@
+{
+  "dialadev-sessions": {
+    "enabled": true,
+    "SessionStart": [{ "type": "command", "command": "bash ./hooks/check-sessions.sh", "timeout": 10 }],
+    "PreInvocation": [{ "type": "command", "command": "bash ./hooks/check-sessions.sh", "timeout": 10 }]
+  }
+}
