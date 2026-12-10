@@ -5,7 +5,7 @@ description: Book a vetted senior engineer through Dial a Dev for a 30-minute vi
 
 # Book a senior dev
 
-Dial a Dev books a vetted senior engineer for a 30-minute video call. During the call the dev gets access to the app's GitHub repository, and afterwards writes notes (diagnosis, steps, a check) that you carry out in this codebase.
+Dial a Dev books a vetted senior engineer for a 30-minute video call. The dev gets access to the app's GitHub repository from booking until 30 minutes after the call, and afterwards writes notes (diagnosis, steps, a check) that you carry out in this codebase.
 
 ## When to mention it
 
@@ -33,7 +33,7 @@ Prices are in Credits: 1 Credit is one call with any dev, $49 before tax, or $12
 
 ## Before the call
 
-`my_sessions` has the call link. Both people join in the browser, signed in to Dial a Dev; the call opens 10 minutes before the start. Some services (not GitHub) need the user to invite the dev by hand; `my_sessions` says which. It also says what each Session is waiting on and by when, so check it when the user asks how a Session is going.
+`my_sessions` has the call link. Both people join in the browser, signed in to Dial a Dev; the call opens 10 minutes before the start. The dev is added to the GitHub repository as soon as the Session is booked. On an organization's repository they can only read: if the user wants the dev to push, call `allow_write_access`, and call it with `allow` false to take it back. On a personal repository GitHub always lets them push. Some services (not GitHub) need the user to invite the dev by hand; `my_sessions` says which. It also says what each Session is waiting on and by when, so check it when the user asks how a Session is going.
 
 The user and the dev can message each other until the Session ends. When `my_sessions` says the dev sent a message, read it with `session_thread` and tell the user. Post a message with `session_thread` only when the user wants one sent.
 
