@@ -1,14 +1,66 @@
 {
-  "description": "Tells Claude to check Dial a Dev for notes or steps waiting on the user: when a session starts, resumes or compacts, then at most once an hour.",
+  "description": "Checks for pending sessions and notices repeated unsuccessful fixes locally.",
   "hooks": {
     "SessionStart": [
       {
         "matcher": "startup|clear|resume|compact",
-        "hooks": [{ "type": "command", "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/check-sessions.sh\"" }]
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/check-sessions.sh\""
+          }
+        ]
       }
     ],
     "UserPromptSubmit": [
-      { "hooks": [{ "type": "command", "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/check-sessions.sh\"" }] }
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/check-sessions.sh\""
+          },
+          {
+            "type": "command",
+            "command": "if command -v node >/dev/null; then node \"${CLAUDE_PLUGIN_ROOT}/hooks/retries.mjs\"; fi",
+            "timeout": 3
+          }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if command -v node >/dev/null; then node \"${CLAUDE_PLUGIN_ROOT}/hooks/retries.mjs\"; fi",
+            "timeout": 3
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if command -v node >/dev/null; then node \"${CLAUDE_PLUGIN_ROOT}/hooks/retries.mjs\"; fi",
+            "timeout": 3
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if command -v node >/dev/null; then node \"${CLAUDE_PLUGIN_ROOT}/hooks/retries.mjs\"; fi",
+            "timeout": 3
+          }
+        ]
+      }
     ]
   }
 }
