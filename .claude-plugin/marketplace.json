@@ -10,7 +10,7 @@
     {
       "name": "dialadev",
       "source": "./",
-      "description": "Get a vetted senior engineer on your problem, then carry out their fix in your codebase."
+      "description": "Find senior engineers on request, manage Dial a Dev sessions and review session notes."
     }
   ]
 }

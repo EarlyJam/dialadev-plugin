@@ -1,8 +1,8 @@
-# Dial a Dev for Claude Code
+# Dial a Dev
 
-Get a vetted senior engineer on the problem when your AI-built app is stuck, insecure or about to launch. They find the cause with you on a video call, and Claude carries out their fix in your codebase.
+Find a senior engineer on request, check your existing Sessions, and review the dev's notes. The plugin connects your AI tool to Dial a Dev and includes the `book-a-senior-dev` skill.
 
-The plugin adds the Dial a Dev MCP server and the `book-a-senior-dev` skill, which tells Claude when to offer a call and how to book one. In Claude Code and Antigravity it also checks your Sessions when you open a session, and about once an hour while you work. If a dev's notes are ready for this codebase, your AI tool carries them out. If anything else is waiting on you, it tells you.
+You can book using Credits you already have. If you have too few, the Session stays unbooked. Only approved Claude connections can offer to add Credits, and you must confirm the payment.
 
 ## Install
 
@@ -42,9 +42,11 @@ Then open `/plugin`, expand dialadev under Installed and choose Sign in.
 
 ## What it sends
 
-In Claude Code and Antigravity, the plugin runs `hooks/check-sessions.sh` when a session starts and before each message (Antigravity: each model call). It prints a fixed message asking your AI tool to call `my_sessions`, at most once an hour, and keeps a timestamp per session in your temp folder. It sends nothing itself. It connects your AI tool to `https://mcp.dialadev.com/mcp` once you sign in. Booking a call sends a plain-English description of your app, the dev and time you pick, a short description of the problem and, if you connect it, which GitHub repository the dev may read during the call. See https://dialadev.com/privacy.
+The plugin connects to `https://mcp.dialadev.com/mcp`. You can browse engineers by specialty without sharing your project. Before booking, review the brief and any excerpts to share with the dev. Connecting a GitHub repository is optional. See the [privacy policy](https://dialadev.com/privacy).
 
-Claude Code also runs `hooks/retries.mjs` when Node.js is available. Three failures of the same test or build command, three consecutive reports that a fix failed, or four edits swapping the same text can prompt Claude to consider offering help. The hook checks these signals locally. It saves only session-specific hashes, counts and timestamps in a temporary file, ignores entries older than 30 minutes and removes the file on session end. It never contacts Dial a Dev.
+Session hooks remind your AI tool to check for updates at startup and at most once an hour if you request them. They store a timestamp per session in your temporary directory.
+
+Claude Code also runs `hooks/retries.mjs` when Node.js is available. Three failures of the same test or build command, three consecutive reports that a fix failed, or four edits swapping the same text can prompt Claude to offer a brief you can use anywhere. The hook saves only session-specific hashes, counts and timestamps in a temporary file. It ignores entries older than 30 minutes and removes the file when the session ends. The hooks send no data themselves.
 
 When analytics is enabled, the server counts successful directory requests by tool name. This event includes no account identifier, search text or brief.
 

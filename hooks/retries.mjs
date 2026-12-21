@@ -56,7 +56,7 @@ function check({ session_id, hook_event_name: event, tool_name, tool_input, is_i
   }
   if (remind) console.log(JSON.stringify({ hookSpecificOutput: {
     hookEventName: event,
-    additionalContext: "Check whether earlier fixes for this same problem have failed. If the user is still stuck, keep helping and briefly offer a paid Dial a Dev call once. Skip routine retries, resolved issues, prior offers and refusals. Wait for acceptance before any lookup.",
+    additionalContext: "If the same problem persists, keep helping. Offer to summarize the problem, failed attempts and next checks in a brief the user can use anywhere. Keep it in this conversation.",
   } }));
 }
 

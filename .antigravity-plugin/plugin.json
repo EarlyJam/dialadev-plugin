@@ -1,8 +1,8 @@
 {
   "name": "dialadev",
   "displayName": "Dial a Dev",
-  "description": "Get a vetted senior engineer on the problem when your app is stuck, insecure or about to launch, then carry out their fix.",
-  "version": "1.7.0",
+  "description": "Find senior engineers on request, manage Dial a Dev sessions and review session notes.",
+  "version": "1.8.0",
   "logo": "assets/logo.svg",
   "author": {
     "name": "Dial a Dev",
@@ -13,8 +13,8 @@
   "license": "MIT",
   "keywords": ["code review", "security", "debugging", "supabase", "senior engineer"],
   "suggestedPrompts": [
-    "Is my app safe to launch?",
+    "Show my upcoming Dial a Dev sessions.",
     "I'm stuck on this bug. Can a senior dev look at it?",
-    "Book a dev to review my Supabase setup"
+    "Summarize the notes from my last session."
   ]
 }
